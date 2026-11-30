@@ -129,7 +129,7 @@ Needs: one of the agents claude, codex, grok, openclaw; system tools docker, nod
 
 One newsletter issue written from your description, with a header and inline pictures that match your newsletter's style. Art comes from fal.ai in Media studio or from images you make in Codex. You review everything and post it to upubhub yourself.
 
-Settings you choose: Topic and key points, Readers, Voice, Length, Newsletter look and style, Accent colour, Art source, Inline pictures, Art made with AI.
+Settings you choose: Topic and key points, Readers, Voice, Length, Newsletter look and style, Accent colour, Art source, Header picture, Inline pictures, Art made with AI.
 
 Needs: one of the agents claude, codex; services upubhub.
 

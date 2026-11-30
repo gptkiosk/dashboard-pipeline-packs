@@ -31,9 +31,12 @@ ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
 VERSION_RE = re.compile(r"^\d{1,4}\.\d{1,4}\.\d{1,4}$")
 TYPE_RE = re.compile(r"^project-types/[a-z0-9][a-z0-9-]{0,39}\.json$")
 GUIDE_RE = re.compile(r"^guides/[a-z0-9][a-z0-9-]{0,60}\.md$")
+REF_RE = re.compile(r"^references/[a-z0-9][a-z0-9._-]{0,79}\.(?:png|jpg|jpeg|webp|gif)$")
 MAX_FILE_BYTES = 40_000
+MAX_REF_BYTES = 2 * 1024 * 1024
+MAX_REF_COUNT = 12
 MAX_FILES = 40
-MAX_ARCHIVE_BYTES = 1_000_000
+MAX_ARCHIVE_BYTES = 10 * 1024 * 1024
 REQUIRE_KINDS = ("agents", "system_tools", "providers", "checks", "services", "connectors")
 MAX_CHANGES = 600                       # the dashboard shows at most this much "what's new" text per version
 AUTHOR_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
@@ -144,13 +147,34 @@ def pack_files(folder: Path) -> tuple[dict[str, bytes], list[str]]:
     return files, problems
 
 
+def _image_matches_ext(rel: str, data: bytes) -> bool:
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        kind = ".png"
+    elif data[:3] == b"\xff\xd8\xff":
+        kind = ".jpg"
+    elif data[:6] in (b"GIF87a", b"GIF89a"):
+        kind = ".gif"
+    elif data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        kind = ".webp"
+    else:
+        return False
+    ext = Path(rel).suffix.lower()
+    return kind == (".jpg" if ext == ".jpeg" else ext)
+
+
 def check(folder: Path, files: dict[str, bytes]) -> tuple[dict, list[str]]:
     problems = []
     if len(files) > MAX_FILES:
         problems.append(f"more than {MAX_FILES} files")
     for rel, data in files.items():
+        if REF_RE.fullmatch(rel):
+            if len(data) > MAX_REF_BYTES:
+                problems.append(f"{rel} is larger than {MAX_REF_BYTES // (1024 * 1024)} MB")
+            elif not _image_matches_ext(rel, data):
+                problems.append(f"{rel} is not a valid image matching its extension")
+            continue
         if rel != "pack.json" and not TYPE_RE.fullmatch(rel) and not GUIDE_RE.fullmatch(rel):
-            problems.append(f"{rel} is not pack.json, project-types/<id>.json or guides/<name>.md")
+            problems.append(f"{rel} is not pack.json, project-types/<id>.json, guides/<name>.md or references/<image>")
         if len(data) > MAX_FILE_BYTES:
             problems.append(f"{rel} is larger than {MAX_FILE_BYTES // 1000} KB")
         try:
@@ -174,10 +198,12 @@ def check(folder: Path, files: dict[str, bytes]) -> tuple[dict, list[str]]:
         problems.append("the pack needs a label")
     if "changes" in m and not (isinstance(m["changes"], str) and 0 < len(m["changes"].strip()) <= MAX_CHANGES):
         problems.append(f"changes is optional, but when present it must be text of 1 to {MAX_CHANGES} characters")
-    types, guides = m.get("project_types") or [], m.get("guides") or []
+    types, guides, refs = m.get("project_types") or [], m.get("guides") or [], m.get("references") or []
     if not types:
         problems.append("the pack must provide at least one project type")
-    listed = {f"project-types/{t}.json" for t in types} | {f"guides/{g}" for g in guides} | {"pack.json"}
+    if len(refs) > MAX_REF_COUNT:
+        problems.append(f"more than {MAX_REF_COUNT} reference images")
+    listed = {f"project-types/{t}.json" for t in types} | {f"guides/{g}" for g in guides} | {f"references/{r}" for r in refs} | {"pack.json"}
     for rel in sorted(listed - set(files)):
         problems.append(f"{rel} is listed in pack.json but missing")
     for rel in sorted(set(files) - listed):
