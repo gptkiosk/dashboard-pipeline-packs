@@ -194,6 +194,7 @@ A template may require only these. Asking for a new one is its own pull request 
 | Claude Code | `claude` | 0.6.0 | Anthropic's coding agent, run on your Claude membership or API key. Writes and edits files in a story's workspace. |
 | Codex | `codex` | 0.6.0 | OpenAI's coding agent, run on your ChatGPT membership or API key. Writes and edits files in a story's workspace. |
 | Grok | `grok` | 0.6.0 | xAI's coding agent. Writes and edits files in a story's workspace. |
+| Antigravity CLI | `agy` | 0.6.93 | Google's coding agent (Google AI Pro subscription). Writes and edits files in a story's workspace. |
 | OpenClaw | `openclaw` | 0.6.0 | Open agent runtime for any OpenRouter model; used for cheaper read-only and review stories. |
 | Hermes | `hermes` | 0.6.0 | The coordinator: plans and follows a project, never writes code itself. |
 

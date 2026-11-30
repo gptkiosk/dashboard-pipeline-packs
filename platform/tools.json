@@ -6,6 +6,7 @@
     {"id": "claude", "name": "Claude Code", "app_min": "0.6.0", "description": "Anthropic's coding agent, run on your Claude membership or API key. Writes and edits files in a story's workspace."},
     {"id": "codex", "name": "Codex", "app_min": "0.6.0", "description": "OpenAI's coding agent, run on your ChatGPT membership or API key. Writes and edits files in a story's workspace."},
     {"id": "grok", "name": "Grok", "app_min": "0.6.0", "description": "xAI's coding agent. Writes and edits files in a story's workspace."},
+    {"id": "agy", "name": "Antigravity CLI", "app_min": "0.6.93", "description": "Google's coding agent (Google AI Pro subscription). Writes and edits files in a story's workspace."},
     {"id": "openclaw", "name": "OpenClaw", "app_min": "0.6.0", "description": "Open agent runtime for any OpenRouter model; used for cheaper read-only and review stories."},
     {"id": "hermes", "name": "Hermes", "app_min": "0.6.0", "description": "The coordinator: plans and follows a project, never writes code itself."}
   ],
