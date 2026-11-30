@@ -125,7 +125,7 @@ Needs: one of the agents claude, codex, grok, openclaw; system tools docker, nod
 
 ### Newsletter issue (article with matching art)
 
-`newsletter-issue` in pack `newsletter-issue` 0.1.0 · Official, by gptkiosk · dashboard 0.6.90 or newer
+`newsletter-issue` in pack `newsletter-issue` 0.1.1 · Official, by gptkiosk · dashboard 0.6.90 or newer
 
 One newsletter issue written from your description, with a header and inline pictures that match your newsletter's style. Art comes from fal.ai in Media studio or from images you make in Codex. You review everything and post it to upubhub yourself.
 
