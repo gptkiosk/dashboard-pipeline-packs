@@ -125,11 +125,11 @@ Needs: one of the agents claude, codex, grok, openclaw; system tools docker, nod
 
 ### Newsletter issue (article with matching art)
 
-`newsletter-issue` in pack `newsletter-issue` 0.1.0 · Official, by gptkiosk · dashboard 0.6.90 or newer
+`newsletter-issue` in pack `newsletter-issue` 0.1.1 · Official, by gptkiosk · dashboard 0.6.90 or newer
 
 One newsletter issue written from your description, with a header and inline pictures that match your newsletter's style. Art comes from fal.ai in Media studio or from images you make in Codex. You review everything and post it to upubhub yourself.
 
-Settings you choose: Topic and key points, Readers, Voice, Length, Newsletter look and style, Accent colour, Art source, Inline pictures, Art made with AI.
+Settings you choose: Topic and key points, Readers, Voice, Length, Newsletter look and style, Accent colour, Art source, Header picture, Inline pictures, Art made with AI.
 
 Needs: one of the agents claude, codex; services upubhub.
 
@@ -194,6 +194,7 @@ A template may require only these. Asking for a new one is its own pull request 
 | Claude Code | `claude` | 0.6.0 | Anthropic's coding agent, run on your Claude membership or API key. Writes and edits files in a story's workspace. |
 | Codex | `codex` | 0.6.0 | OpenAI's coding agent, run on your ChatGPT membership or API key. Writes and edits files in a story's workspace. |
 | Grok | `grok` | 0.6.0 | xAI's coding agent. Writes and edits files in a story's workspace. |
+| Antigravity CLI | `agy` | 0.6.93 | Google's coding agent (Google AI Pro subscription). Writes and edits files in a story's workspace. |
 | OpenClaw | `openclaw` | 0.6.0 | Open agent runtime for any OpenRouter model; used for cheaper read-only and review stories. |
 | Hermes | `hermes` | 0.6.0 | The coordinator: plans and follows a project, never writes code itself. |
 

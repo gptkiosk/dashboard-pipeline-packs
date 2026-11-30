@@ -77,7 +77,10 @@ def scan_pack_files(folder: Path, label: str, rules, hosts: set[str]) -> list[st
     encoded = next(p for r, p in rules if r == "encoded")
     findings = []
     for path in sorted(p for p in folder.rglob("*") if p.is_file()):
-        rel = f"{label}/{path.relative_to(folder).as_posix()}"
+        rel_inside = path.relative_to(folder).as_posix()
+        if rel_inside.startswith("references/") and path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif"}:
+            continue
+        rel = f"{label}/{rel_inside}"
         raw = path.read_text("utf-8", errors="replace")
         if path.suffix == ".json":
             try:
