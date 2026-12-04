@@ -1,0 +1,31 @@
+{
+  "type": "upubhub-video-class",
+  "title": "How a jet engine works, from my own notes, with one animation",
+  "brief": "A one-lesson class built from the textbook and lesson plan I wrote myself; my files are in inputs/textbook.md and inputs/lesson-plans/. Convert them without rewriting. Add one concept animation that shows air moving through the engine: intake, compression, combustion, exhaust.",
+  "answers": {
+    "content_source": "provided",
+    "subject_code": "ENGR",
+    "level": "10",
+    "class_name": "How a Jet Engine Works",
+    "subject_scope": "The four stages of a turbofan and why thrust results. Animate the air path through the engine in the order the stages happen. No maintenance or flight procedures.",
+    "lessons": "1",
+    "video_use": "a concept animation for each lesson",
+    "video_length": "about 1 minute",
+    "animated_clips": "3",
+    "visual_style": "Clean cutaway diagram look, grey engine, air shown as coloured flow: blue cold, orange hot. No people.",
+    "strictness": "balanced",
+    "emphasis": "reasoning"
+  },
+  "expect": {
+    "stories_min": 18,
+    "stories_max": 32,
+    "titles": [
+      "review the provided text",
+      "review.{0,30}storyboards?",
+      "generate.{0,30}scene",
+      "captions",
+      "approve the course for upubhub",
+      "push the course to upubhub"
+    ]
+  }
+}

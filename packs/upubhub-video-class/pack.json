@@ -1,0 +1,36 @@
+{
+  "format": "dashboard-pipeline-pack",
+  "version": "0.1",
+  "id": "upubhub-video-class",
+  "pack_version": "0.1.0",
+  "label": "upubhub class with teaching videos",
+  "author": "gptkiosk",
+  "summary": "Create a upubhub class (textbook, lesson plans, discussions, assessments) with short captioned teaching videos: a video for each lesson, an animation of one process per lesson, or both. Clips are made in Media studio after you approve the spend. The class is pushed as private drafts after your sign-off; the videos stay on this computer with a hand-over note, because upubhub classes cannot hold video yet.",
+  "changes": "First version: the upubhub class package plus storyboarded, captioned teaching videos assembled from stills and clips you approve in Media studio.",
+  "service": {
+    "id": "upubhub",
+    "label": "upubhub.com",
+    "credential": null,
+    "hosts": [
+      "upubhub.com"
+    ]
+  },
+  "app_min": "0.6.104",
+  "project_types": [
+    "upubhub-video-class"
+  ],
+  "guides": [
+    "upubhub-class-format.md",
+    "course-design.md",
+    "class-video-format.md",
+    "class-video-teaching.md",
+    "class-video-assembly.md"
+  ],
+  "general_guides": [],
+  "checks": [
+    "course-package"
+  ],
+  "connectors": [
+    "upubhub-push"
+  ]
+}

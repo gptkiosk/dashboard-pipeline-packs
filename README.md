@@ -183,6 +183,16 @@ Settings you choose: Content source, Textbook title, Subject and scope, Level, N
 
 Needs: services upubhub; connectors upubhub-push.
 
+### upubhub class with teaching videos
+
+`upubhub-video-class` in pack `upubhub-video-class` 0.1.0 · Official, by gptkiosk · dashboard 0.6.104 or newer
+
+Create a upubhub class (textbook, lesson plans, discussions, assessments) with short captioned teaching videos: a video for each lesson, an animation of one process per lesson, or both. Clips are made in Media studio after you approve the spend. The class is pushed as private drafts after your sign-off; the videos stay on this computer with a hand-over note, because upubhub classes cannot hold video yet.
+
+Settings you choose: Content source, Subject code, Level, Class name, Subject and scope, Number of lessons, Videos, Length of each video, Animated clips per video, Visual style, Grading strictness, Assessment emphasis.
+
+Needs: one of the agents claude, codex; system tools ffmpeg; providers fal; dashboard checks course-package; services upubhub; connectors upubhub-push.
+
 ## Approved tools
 
 A template may require only these. Asking for a new one is its own pull request to `platform/tools.json`.
