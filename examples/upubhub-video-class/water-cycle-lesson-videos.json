@@ -1,0 +1,31 @@
+{
+  "type": "upubhub-video-class",
+  "title": "The water cycle, with a video for each lesson",
+  "brief": "A two-lesson science class on the water cycle for fifth graders. Each lesson gets a short captioned video I can show in class: evaporation and condensation in lesson one, precipitation and collection in lesson two.",
+  "answers": {
+    "content_source": "write",
+    "subject_code": "SCI",
+    "level": "5",
+    "class_name": "The Water Cycle",
+    "subject_scope": "Evaporation, condensation, precipitation and collection, with everyday examples. Animate water rising from a puddle and rain forming in a cloud. No climate policy.",
+    "lessons": "2",
+    "video_use": "a video for each lesson",
+    "video_length": "about 1 minute",
+    "animated_clips": "2",
+    "visual_style": "Flat paper cut-out shapes, soft blues and greens, one friendly water droplet that appears in every video."
+  },
+  "expect": {
+    "stories_min": 20,
+    "stories_max": 34,
+    "titles": [
+      "write.{0,20}storyboards?",
+      "approve.{0,30}storyboards?",
+      "media slots",
+      "generate.{0,30}reference",
+      "publish.{0,30}scene",
+      "integrate.{0,30}clips",
+      "verify course package files",
+      "push the course to upubhub"
+    ]
+  }
+}
