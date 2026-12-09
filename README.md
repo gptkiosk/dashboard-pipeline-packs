@@ -105,7 +105,7 @@ Needs: one of the agents claude, codex, grok, openclaw.
 
 ### GCP hosted website (illustrated site deployed to Google Cloud)
 
-`gcp-hosted-website` in pack `gcp-hosted-website` 1.0.1 · Official, by gptkiosk · dashboard 0.6.88 or newer
+`gcp-hosted-website` in pack `gcp-hosted-website` 1.0.2 · Official, by gptkiosk · dashboard 0.6.88 or newer
 
 Create an illustrated, multi-page website and prepare it for your chosen Google Cloud hosting target. Includes page design, reviewed media and browser checks. Choose this when the site must be publicly hosted; domain, spending and deployment decisions remain yours.
 
@@ -115,7 +115,7 @@ Needs: one of the agents claude, codex, grok, openclaw; system tools node.
 
 ### Local website (illustrated site reviewed on this host)
 
-`local-website` in pack `local-website` 1.0.1 · Official, by gptkiosk · dashboard 0.6.88 or newer
+`local-website` in pack `local-website` 1.0.2 · Official, by gptkiosk · dashboard 0.6.88 or newer
 
 Create an illustrated static website and review it in an isolated preview on this computer. Includes themed pages, reviewed media and browser checks. Choose this for a local demonstration or prototype; public hosting and deployment are outside this template.
 
