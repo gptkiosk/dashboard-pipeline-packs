@@ -1,0 +1,454 @@
+{
+  "id": "upubhub-video-class",
+  "label": "upubhub class with teaching videos",
+  "summary": "Create a upubhub class (textbook, lesson plans, discussions, assessments) with short captioned teaching videos: a video for each lesson, an animation of one process per lesson, or both. Clips are made in Media studio after you approve the spend. The class is pushed as private drafts after your sign-off; the videos stay on this computer with a hand-over note, because upubhub classes cannot hold video yet.",
+  "suggest": [
+    "upubhub",
+    "class|course|curriculum",
+    "videos?|animations?|animated",
+    "lesson videos?|teaching videos?|video lessons?",
+    "storyboards?",
+    "captions?"
+  ],
+  "keys": [
+    "agent",
+    "fal",
+    "openrouter"
+  ],
+  "guides": [
+    "upubhub-class-format.md",
+    "course-design.md",
+    "class-video-format.md",
+    "class-video-teaching.md",
+    "class-video-assembly.md"
+  ],
+  "planner_text": "Plan a course package with class videos in the project folder, not software. Settings: content source {{content_source}}, class code subject {{subject_code}}, level {{level}} (written as two digits), {{lessons}} lessons, videos: {{video_use}}, each {{video_length}} with {{animated_clips}} animated clips, assessments: {{strictness}} grading weighted toward {{emphasis}}, 2 attempts. Follow upubhub-class-format.md exactly for course/; the dashboard's course-package check enforces it and allows nothing else under course/. Follow class-video-format.md for video/ and media/slots.json, class-video-teaching.md for what a video teaches and class-video-assembly.md for putting it together.\nVideos setting. a video for each lesson: one lesson video per lesson (id = the lesson id) that teaches the lesson's main idea. a concept animation for each lesson: one animation per lesson (id = the lesson id plus -concept) that shows a single process from one named textbook section, as a teaching aid for that section. both: both for every lesson. A video is a sequence of shots: a held still or an animated clip that starts from its still, with the words in captions; there is no generated voice or music, and the script is written so the teacher can read it aloud. The media plan holds at most 50 slots for the whole class (one style frame, one still per shot, one clip per animated shot); when the settings ask for more, the storyboard story uses fewer shots, reuses stills and says so in its report.\nContent source write: agents write original lesson text. Content source provided: the teacher's own files are the text. inputs/textbook.md holds the textbook (a \"# \" heading per lesson when there is more than one lesson, a \"## \" heading per section) and inputs/lesson-plans/*.md holds one lesson plan per lesson, in lesson order by file name. Agents copy that text: they never rewrite, shorten, extend or summarise it, and every problem in it goes back to the teacher. Videos are made from the text either way and never change it.\nStories, in order: (1) human sign-off on the course brief: subject, scope, audience, reading level, lesson count, measurable objectives per lesson, and for each video the idea or process it should show. (2) human sign-off on the source plan: for write, original writing or named open-licence sources (CC BY 4.0, CC BY-SA 4.0, CC0 or public domain) with author and https link; for provided, the teacher confirms they wrote or hold the rights to every provided file. Never invent a licence or a credit. (3) provided only: a read-only agent story titled \"Review the provided text\": its report states whether the lesson count is {{lessons}}, every lesson has sections and a lesson plan, no section is empty and each lesson is within 60,000 characters; each problem becomes a human fix story for the teacher, never an agent rewrite. (4) agent outline: write course/course.json with the class code in `code` (SUBJ:LL-Class name, exactly as the project settings give it), lessons, section headings and objectives; ai_provenance is hand_crafted for provided, ai_generated or ai_assisted for write. (5) agent textbook stories, one per lesson and parallel, each producing course/textbook/<lesson>.md with one \"## \" heading per section exactly as in course.json: written new for write; for provided, the lesson's text copied unchanged apart from heading levels. Lesson text holds no images and no video links. (6) agent discussion topics: course/topics.json, at most 12 per lesson, anchors copied from the lesson text. (7) a read-only story titled \"Fact-check the lessons\" on a different model from the writer; for write its findings become fix stories, for provided a list for the teacher. (8) agent lesson plans, one per lesson, parallel, in course/lesson-plans/<lesson>.md: for write, each plan has a step that shows the lesson's video by its id and says what students watch for; for provided, the teacher's files copied unchanged. (9) agent assessment settings, one per lesson, max_attempts 2. (10) agent story titled \"Write the video style\": video/style.md from the visual style in the brief and any pictures in media/references, one look for every video. (11) agent story titled \"Write the storyboards\", after the lesson text and its fact-check fixes: video/<id>/storyboard.json and video/<id>/script.md for every video, each shot naming its still slot, its clip slot or none, its seconds and its narration, with {{animated_clips}} animated shots per video and a running time of {{video_length}}; narration states only what the lesson text states. (12) a read-only story titled \"Review the storyboards for accuracy and teaching\" on a different model from the storyboard writer: every narrated claim is in the lesson text, each animation shows its process in the right order, direction, scale and cause, the pacing fits level {{level}}, and no shot depends on words inside a picture; findings become fix stories. (13) human story titled \"Approve the storyboards\": the teacher reads each script and shot list before any money is spent. (14) agent story titled \"Plan the media slots\" with media_stage inventory: media/slots.json exactly as class-video-format.md gives it: style-frame in batch reference; every still and clip in batch scenes with assets/img/style-frame.jpg in refs; each clip with from_still naming its still, loop false and seconds; prompts built from video/style.md plus the shot. (15) human story titled \"Generate the reference still\" with media_stage generate and media_batch reference: in the project Media tab the teacher confirms the displayed estimate and generates the style frame. (16) human story titled \"Publish the reference still\" with media_stage publish and media_batch reference. (17) human story titled \"Generate the scene stills and clips\" with media_stage generate and media_batch scenes: the teacher confirms the estimate, generates the stills, publishes the stills they accept, then generates the clips that start from them. (18) human story titled \"Publish the scene clips\" with media_stage publish and media_batch scenes: every still and clip is published or the teacher asks for a storyboard change. (19) agent story titled \"Write the captions and transcripts\", depending on the approved storyboards and not on the media: video/<id>/captions.vtt timed from the shot seconds and video/<id>/transcript.md. (20) agent story titled \"Integrate the clips into the class videos\" with media_stage integrate (one story per video, each title beginning \"Integrate the clips\", when there are more than three videos): assemble video/<id>/final.mp4 with its caption track, poster.jpg, contact-sheet.jpg and assembly.md from the published stills and clips, and write video/index.json. (21) agent UPLOAD.md: the manual upload and class-setup checklist, then a section \"Class videos\" listing each video's file, captions file, transcript, running time, lesson and section, stating that upubhub classes cannot hold or play video yet and the push does not send it, and giving the teacher's choices: show the file in class, or host it on a video account of their own with the captions file and add the link to the lesson by hand. (22) agent static verification titled \"Verify course package files\" with verification_stage \"static\", after integration and UPLOAD.md: re-read every course file against the format guide and fix mismatches (for provided, only structure); for every video in video/index.json confirm with ffprobe one 1920x1080 video stream, a caption stream and the storyboard's running time, that captions.vtt begins with WEBVTT with rising cue times, and that transcript, poster and contact sheet exist; the dashboard runs the course-package check when the operator accepts this story. (23) human final sign-off titled \"Approve the course for upubhub\": the teacher reads every lesson, lesson plan and assessment and watches every video with captions on; nothing leaves this computer before it. (24) human story titled \"Push the course to upubhub\", depending on the final sign-off: press the dashboard's Push to upubhub button, which sends the textbook, lesson plans, topics and an invite-only class as private drafts and no video, or upload by hand from UPLOAD.md; then review the drafts and finish the class in upubhub, and handle the videos as the Class videos section says. No containers, deployment, CI, pull requests or application code. No agent generates, selects or publishes media, holds a media key or the upubhub token, or uploads anything anywhere.",
+  "failure_points": [
+    "A lesson heading that differs from course.json by one character breaks the package; copy the headings, do not retype them.",
+    "A topic anchor must occur exactly once in its section, on a plain prose line; upubhub rejects anchors inside links, images, code or markup.",
+    "Anything under course/ besides the class package files fails the course-package check; storyboards, captions and videos live in video/.",
+    "upubhub lessons cannot play video and the push carries no video file; a plan that promises students will see the video in the class is wrong. The videos are handed to the teacher with UPLOAD.md.",
+    "A clip needs its starting still published first, and every scene needs the published style frame in refs; generating in the wrong order is refused by Media studio.",
+    "Published clips are silent and at most 4 MB each; a clip slot without loop false has its end blended into its start, which ruins a process shown from first step to last.",
+    "media/slots.json takes at most 50 slots and one wrong slot rejects the whole file; count stills and clips before writing it, and use only the documented key names.",
+    "Generated pictures and clips misspell words and invent labels; every word a student must read is a caption, never part of a picture.",
+    "An animation that shows a process in the wrong order, direction or scale teaches the mistake; the storyboard review reads the lesson text beside each shot, on a different model from the writer.",
+    "Captions written from the finished clips drift; write them from the storyboard seconds and make every shot exactly its seconds long at assembly.",
+    "This computer's ffmpeg may lack the subtitles and drawtext filters; captions travel as a caption track and a .vtt file, and a burned-in copy is made only when the filter exists.",
+    "Written text (content source write) is declared ai_generated or ai_assisted, never hand_crafted; provided text is the teacher's and is copied, never reworded. Every video is declared AI-generated either way.",
+    "A second static check story also triggers the course-package check; keep one, titled Verify course package files, after integration and UPLOAD.md."
+  ],
+  "visual_checks": "The teacher reads each script and shot list before any spend, chooses every still and clip in Media studio, and watches every finished video with captions on, beside its contact sheet, before the final sign-off.",
+  "human_signoffs": [
+    "Approve the course brief, the objectives and what each video should show",
+    "Approve the source and licence plan",
+    "Approve the storyboards before any media spending",
+    "Approve media spending, then generate and publish the reference still in the project Media tab",
+    "Approve media spending, then generate and publish the scene stills and clips in the project Media tab",
+    "Read every lesson, lesson plan and assessment, watch every video with captions on, and approve the course for upubhub",
+    "Push the course to upubhub (or upload it by hand), finish the class there, and show or host the videos yourself"
+  ],
+  "checks": [
+    {
+      "id": "brief-signoff",
+      "severity": "warn",
+      "kind": "has_story",
+      "match": "brief|objectives",
+      "assignee": "human",
+      "message": "Start with a human sign-off on the course brief, the objectives and what each video should show."
+    },
+    {
+      "id": "source-plan",
+      "severity": "block",
+      "kind": "has_story",
+      "match": "source|licen[cs]e",
+      "assignee": "human",
+      "message": "Add a human sign-off on the source and licence plan; only the teacher can attest to reuse rights."
+    },
+    {
+      "id": "fact-check",
+      "severity": "warn",
+      "kind": "has_story",
+      "match": "fact.?check|accuracy|citations?",
+      "message": "Add a read-only fact-check story on a different model from the writer."
+    },
+    {
+      "id": "outline-first",
+      "severity": "warn",
+      "kind": "order",
+      "first": "outline|course\\.json",
+      "then": "textbook|lesson [0-9]|lesson plans?|topics",
+      "message": "Lessons, topics and plans are planned before the outline that fixes their headings."
+    },
+    {
+      "id": "storyboards",
+      "severity": "block",
+      "kind": "has_story",
+      "match": "write.{0,20}storyboards?",
+      "message": "Add the agent story \"Write the storyboards\": a shot list and script for every video."
+    },
+    {
+      "id": "storyboard-review",
+      "severity": "warn",
+      "kind": "has_story",
+      "match": "review.{0,30}storyboards?",
+      "message": "Add the read-only story \"Review the storyboards for accuracy and teaching\" on a different model from the storyboard writer."
+    },
+    {
+      "id": "storyboard-approval",
+      "severity": "block",
+      "kind": "has_story",
+      "match": "approve.{0,30}storyboards?",
+      "assignee": "human",
+      "message": "Add the human story \"Approve the storyboards\" before any media is planned or paid for."
+    },
+    {
+      "id": "media-inventory",
+      "severity": "block",
+      "kind": "has_story",
+      "match": "media slots|slots\\.json",
+      "message": "Add the agent story \"Plan the media slots\" that writes media/slots.json."
+    },
+    {
+      "id": "reference-generate",
+      "severity": "block",
+      "kind": "has_story",
+      "match": "generate.{0,30}reference",
+      "assignee": "human",
+      "message": "Add the human story \"Generate the reference still\"; spending is approved in Media studio by the teacher."
+    },
+    {
+      "id": "reference-publish",
+      "severity": "block",
+      "kind": "has_story",
+      "match": "publish.{0,30}reference",
+      "assignee": "human",
+      "message": "Add the human story \"Publish the reference still\"; the scenes take their look from it."
+    },
+    {
+      "id": "scenes-generate",
+      "severity": "block",
+      "kind": "has_story",
+      "match": "generate.{0,30}scene",
+      "assignee": "human",
+      "message": "Add the human story \"Generate the scene stills and clips\"; spending is approved in Media studio by the teacher."
+    },
+    {
+      "id": "scenes-publish",
+      "severity": "block",
+      "kind": "has_story",
+      "match": "publish.{0,30}scene",
+      "assignee": "human",
+      "message": "Add the human story \"Publish the scene clips\"; only the teacher accepts a still or a clip."
+    },
+    {
+      "id": "captions",
+      "severity": "block",
+      "kind": "has_story",
+      "match": "captions",
+      "message": "Add the agent story \"Write the captions and transcripts\"; every video needs captions and a transcript."
+    },
+    {
+      "id": "integration",
+      "severity": "block",
+      "kind": "has_story",
+      "match": "integrate.{0,30}clips",
+      "message": "Add the agent story \"Integrate the clips into the class videos\" that assembles each video from the published files."
+    },
+    {
+      "id": "verification-story",
+      "severity": "block",
+      "kind": "has_story",
+      "match": "verif.{0,30}(course|package|files)",
+      "message": "Add the static verification story \"Verify course package files\"; the dashboard runs the course-package check when it is accepted."
+    },
+    {
+      "id": "storyboards-before-approval",
+      "severity": "block",
+      "kind": "order",
+      "first": "write.{0,20}storyboards?",
+      "then": "approve.{0,30}storyboards?",
+      "message": "The teacher approves storyboards that have been written."
+    },
+    {
+      "id": "approval-before-slots",
+      "severity": "block",
+      "kind": "order",
+      "first": "approve.{0,30}storyboards?",
+      "then": "media slots|slots\\.json",
+      "message": "The media plan is written from approved storyboards, so nothing is paid for before the teacher has read them."
+    },
+    {
+      "id": "slots-before-generation",
+      "severity": "block",
+      "kind": "order",
+      "first": "media slots|slots\\.json",
+      "then": "generate.{0,30}(reference|scene)",
+      "message": "Generation comes after the media plan."
+    },
+    {
+      "id": "reference-before-scenes",
+      "severity": "block",
+      "kind": "order",
+      "first": "publish.{0,30}reference",
+      "then": "generate.{0,30}scene",
+      "message": "Scenes are generated after the reference still is published."
+    },
+    {
+      "id": "publish-before-integration",
+      "severity": "block",
+      "kind": "order",
+      "first": "publish.{0,30}scene",
+      "then": "integrate.{0,30}clips",
+      "message": "Videos are assembled from published stills and clips."
+    },
+    {
+      "id": "integration-before-verification",
+      "severity": "block",
+      "kind": "order",
+      "first": "integrate.{0,30}clips",
+      "then": "verif.{0,30}(course|package|files)",
+      "message": "The package is verified after the videos are assembled."
+    },
+    {
+      "id": "media-is-human",
+      "severity": "block",
+      "kind": "not_agent_for",
+      "scope": "title",
+      "match": "\\b(generate|publish|select|approve)\\b.{0,40}\\b(reference|scenes?|stills?|clips?|candidates?)\\b",
+      "message": "Generating, choosing and publishing stills and clips are the teacher's steps in Media studio; agents never hold the media key."
+    },
+    {
+      "id": "upload-is-human",
+      "severity": "block",
+      "kind": "not_agent_for",
+      "match": "\\b(upload(?!\\.md)|publish|create the class|assign)\\b.{0,40}\\b(upubhub|youtube|vimeo)\\b",
+      "message": "Uploading, publishing and class setup, in upubhub or on a video site, are the teacher's steps."
+    },
+    {
+      "id": "no-software-extras",
+      "severity": "warn",
+      "kind": "not_agent_for",
+      "match": "docker|container|deploy|pull request|ci pipeline",
+      "message": "A course package needs no containers, deployment, CI or pull requests."
+    },
+    {
+      "id": "final-signoff",
+      "severity": "block",
+      "kind": "has_story",
+      "match": "approve.{0,30}\\bfor upubhub\\b|final sign.?off",
+      "assignee": "human",
+      "message": "End with the teacher's final sign-off \"Approve the course for upubhub\"; nothing is pushed or uploaded before it."
+    },
+    {
+      "id": "verify-before-signoff",
+      "severity": "warn",
+      "kind": "order",
+      "first": "verif.{0,30}(course|package|files)",
+      "then": "approve.{0,30}\\bfor upubhub\\b|final sign.?off",
+      "message": "The final sign-off comes after the course package and videos are verified."
+    },
+    {
+      "id": "signoff-before-push",
+      "severity": "block",
+      "kind": "order",
+      "first": "approve.{0,30}\\bfor upubhub\\b|final sign.?off",
+      "then": "\\bpush",
+      "message": "The push to upubhub comes after the teacher's final sign-off."
+    },
+    {
+      "id": "push-story",
+      "severity": "block",
+      "kind": "has_story",
+      "match": "push the course to upubhub",
+      "assignee": "human",
+      "message": "End with the human story \"Push the course to upubhub\" after the final sign-off; the dashboard shows its Push to upubhub button there."
+    },
+    {
+      "id": "push-is-human",
+      "severity": "block",
+      "kind": "not_agent_for",
+      "match": "\\bpush(es|ed|ing)?\\b.{0,40}\\bupubhub\\b",
+      "message": "Pushing to upubhub is the teacher's step, run by the dashboard after the final sign-off; agents never hold the token."
+    },
+    {
+      "id": "provided-review",
+      "severity": "warn",
+      "kind": "requires_story",
+      "match": "inputs/textbook\\.md|provided text",
+      "requires_match": "review the provided text",
+      "message": "Provided text needs the read-only story \"Review the provided text\" before the outline."
+    }
+  ],
+  "media_default_tiers": {
+    "image": "standard",
+    "video": "draft"
+  },
+  "customize": [
+    {
+      "id": "content_source",
+      "label": "Content source",
+      "type": "choice",
+      "options": [
+        "write",
+        "provided"
+      ],
+      "default": "write",
+      "prompt": "write: agents write new lesson text. provided: you put your own inputs/textbook.md (one \"## \" heading per section, a \"# \" heading per lesson when there are several) and inputs/lesson-plans/*.md in the project folder, and agents convert them without rewriting. Videos are made from the text either way."
+    },
+    {
+      "id": "subject_code",
+      "label": "Subject code",
+      "type": "choice",
+      "options": [
+        "GEN",
+        "NEWS",
+        "TECH",
+        "ENGR",
+        "COMP",
+        "SCI",
+        "GEOL",
+        "PHYS",
+        "CHEM",
+        "BIO",
+        "ASTR",
+        "ENVS",
+        "HEAL",
+        "MATH",
+        "FIN",
+        "ECON",
+        "BUS",
+        "LAW",
+        "CIV",
+        "HIST",
+        "GEOG",
+        "SOC",
+        "PSYC",
+        "PHIL",
+        "ENGL",
+        "LIT",
+        "LANG",
+        "MEDIA",
+        "ART",
+        "MUSC"
+      ],
+      "required": true,
+      "prompt": "The class code's subject: 3 to 5 capital letters from the list. GEN is the catch-all for everyday general-knowledge topics; NEWS, TECH and ENGR cover how today's things work."
+    },
+    {
+      "id": "level",
+      "label": "Level",
+      "type": "integer",
+      "min": 0,
+      "max": 16,
+      "required": true,
+      "prompt": "Reading level as a grade equivalent: 0 kindergarten, 1 to 12 grades, 13 to 16 college years. For a general adult audience, 9 or 10 reads easily. Shown as two digits in the class code."
+    },
+    {
+      "id": "class_name",
+      "label": "Class name",
+      "type": "text",
+      "max": 80,
+      "required": true,
+      "prompt": "The class's name as students will see it, for example Forces and Motion."
+    },
+    {
+      "id": "subject_scope",
+      "label": "Subject and scope",
+      "type": "text",
+      "max": 600,
+      "required": true,
+      "prompt": "What the course teaches, and what is in and out of scope. Name the processes you most want animated."
+    },
+    {
+      "id": "lessons",
+      "label": "Number of lessons",
+      "type": "integer",
+      "min": 1,
+      "max": 12,
+      "default": 3
+    },
+    {
+      "id": "video_use",
+      "label": "Videos",
+      "type": "choice",
+      "options": [
+        "a video for each lesson",
+        "a concept animation for each lesson",
+        "both"
+      ],
+      "default": "a video for each lesson",
+      "prompt": "A lesson video teaches the lesson's main idea. A concept animation shows one process from one textbook section, as a teaching aid. Both doubles the number of videos and the media cost."
+    },
+    {
+      "id": "video_length",
+      "label": "Length of each video",
+      "type": "choice",
+      "options": [
+        "about 1 minute",
+        "about 2 minutes",
+        "about 3 minutes"
+      ],
+      "default": "about 1 minute",
+      "prompt": "Running time of each video. Longer videos hold more stills between the animated clips; the whole class shares 50 media slots, so long videos in a long class get fewer shots."
+    },
+    {
+      "id": "animated_clips",
+      "label": "Animated clips per video",
+      "type": "integer",
+      "min": 1,
+      "max": 6,
+      "default": 2,
+      "prompt": "How many shots in each video move. Each clip is 4 to 8 seconds, billed by the second in Media studio; the other shots are held stills."
+    },
+    {
+      "id": "visual_style",
+      "label": "Visual style",
+      "type": "text",
+      "max": 400,
+      "required": true,
+      "prompt": "The look of the videos: for example flat diagram, paper cut-out or realistic; palette; any recurring figure. Add your own reference pictures in the project's Media tab if you have them."
+    },
+    {
+      "id": "strictness",
+      "label": "Grading strictness",
+      "type": "choice",
+      "options": [
+        "lenient",
+        "balanced",
+        "strict"
+      ],
+      "default": "balanced"
+    },
+    {
+      "id": "emphasis",
+      "label": "Assessment emphasis",
+      "type": "choice",
+      "options": [
+        "accuracy",
+        "reasoning",
+        "application"
+      ],
+      "default": "reasoning"
+    }
+  ],
+  "requires": {
+    "app_min": "0.6.104",
+    "agents": [
+      "claude",
+      "codex"
+    ],
+    "system_tools": [
+      "ffmpeg"
+    ],
+    "providers": [
+      "fal"
+    ],
+    "checks": [
+      "course-package"
+    ],
+    "services": [
+      "upubhub"
+    ]
+  }
+}
